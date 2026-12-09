@@ -1,0 +1,10 @@
+{
+  "name": "epauto-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EPAuto Official Automotive Replacement Parts & Filter Catalog - Pure Static Site Generator",
+  "scripts": {
+    "build": "python3 site-generator/build.py",
+    "preview": "python3 -m http.server 8000 --directory dist"
+  }
+}

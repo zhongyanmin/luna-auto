@@ -1,0 +1,17 @@
+# Environment & Cache
+.DS_Store
+.env
+.env.local
+__pycache__/
+*.pyc
+
+# Python Virtualenv
+.venv/
+venv/
+
+# Build Output (optional to commit or ignore)
+# dist/
+
+project-completeness-report.md
+nalu_api_key-credentials.csv
+cars.csv
