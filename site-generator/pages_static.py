@@ -1,6 +1,7 @@
 """Static editorial & trust pages for the independent filter fitment guide site."""
 
 import json
+import os
 from typing import Any
 
 from amazon_api import escape_html
@@ -348,7 +349,7 @@ def render_disclosure_page(ctx: dict[str, Any]) -> str:
   </section>
 
   <h2>How We Research &amp; Recommend Parts</h2>
-  <p>We are an independent automotive maintenance and fitment reference site—not an official automaker or filter manufacturer store. Every vehicle guide cross-references factory OEM part numbers against Amazon's Automotive Parts Fit Finder and published manufacturer catalogs.</p>
+  <p>We are an independent automotive maintenance and fitment reference site—not an official automaker or filter manufacturer store. Our aim is to check every vehicle guide against factory OEM part numbers, Amazon's Automotive Parts Fit Finder and published manufacturer catalogs.</p>
   <p>Prices and availability on Amazon change frequently. We never hardcode fixed prices; product links take you directly to live Amazon listings where you can verify current pricing and exact trim fitment.</p>
 
   <h2>Corrections &amp; Fitment Updates</h2>
@@ -370,7 +371,7 @@ def render_disclosure_page(ctx: dict[str, Any]) -> str:
 def render_about_page(ctx: dict[str, Any]) -> str:
     title = f"About {ctx['site_name']} - Independent Filter Fitment & DIY Guides"
     meta_desc = (
-        f"Learn how {ctx['site_name']} cross-references OEM part numbers, compares aftermarket filter brands, "
+        f"Learn how {ctx['site_name']} researches OEM part numbers, compares aftermarket filter brands, "
         "and helps car owners replace cabin and engine air filters at home."
     )
     canonical = f"{ctx['domain']}/about-us/"
@@ -387,8 +388,8 @@ def render_about_page(ctx: dict[str, Any]) -> str:
   <div class="about-features-grid">
     <div class="about-feature-item">
       <div class="icon">🔍</div>
-      <h4>Dual-Source Fitment Checks</h4>
-      <p>Each guide cross-references factory OEM reference numbers with Amazon Automotive Parts Fit Finder compatibility data.</p>
+      <h4>Check Before You Buy</h4>
+      <p>Match the OEM number to your VIN and use Amazon's Fit Finder.</p>
     </div>
     <div class="about-feature-item">
       <div class="icon">⚖️</div>
@@ -441,6 +442,46 @@ def render_contact_page(ctx: dict[str, Any]) -> str:
     canonical = f"{ctx['domain']}/contact-us/"
     contact_email = ctx["contact_email"]
 
+    # Without a form backend, show the email address only (no fake "sent" message).
+    endpoint = os.environ.get("FORMSPREE_ENDPOINT", "").strip()
+    form_html = ""
+    if endpoint:
+        form_html = f"""    <div class="contact-form-box">
+      <h3>Submit a Fitment Correction</h3>
+      <p style="color:var(--text-secondary); margin-bottom:20px; font-size:14px;">Include your vehicle year, make, model, and engine trim for faster verification:</p>
+
+      <form action="{escape_html(endpoint)}" method="POST">
+        <div class="form-group">
+          <label for="c_name">Your Name *</label>
+          <input type="text" id="c_name" name="name" class="form-control" placeholder="Alex Rivera" required>
+        </div>
+        <div class="form-group">
+          <label for="c_email">Email Address *</label>
+          <input type="email" id="c_email" name="email" class="form-control" placeholder="alex@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="c_vehicle">Vehicle Year, Make &amp; Model</label>
+          <input type="text" id="c_vehicle" name="vehicle" class="form-control" placeholder="e.g. 2020 Honda CR-V 1.5L Turbo">
+        </div>
+        <div class="form-group">
+          <label for="c_subject">Topic *</label>
+          <select id="c_subject" name="topic" class="form-control" required>
+            <option value="">Select topic...</option>
+            <option value="fitment">OEM Part Number / Fitment Update</option>
+            <option value="install">Installation Step Clarification</option>
+            <option value="link">Broken Link / Page Issue</option>
+            <option value="other">General Feedback</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="c_msg">Details *</label>
+          <textarea id="c_msg" name="message" class="form-control" placeholder="Share the trim or part number detail..." required></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%; text-align:center;">Send Message</button>
+      </form>
+    </div>
+"""
+
     body = f"""<main class="wrap">
   <div class="crumbs"><a href="/">Home</a> › Contact Us</div>
 
@@ -473,41 +514,7 @@ def render_contact_page(ctx: dict[str, Any]) -> str:
       </div>
     </div>
 
-    <div class="contact-form-box">
-      <h3>Submit a Fitment Correction</h3>
-      <p style="color:var(--text-secondary); margin-bottom:20px; font-size:14px;">Include your vehicle year, make, model, and engine trim for faster verification:</p>
-
-      <form onsubmit="event.preventDefault(); alert('Thank you! Your fitment note has been recorded for editorial review.'); this.reset();">
-        <div class="form-group">
-          <label for="c_name">Your Name *</label>
-          <input type="text" id="c_name" class="form-control" placeholder="Alex Rivera" required>
-        </div>
-        <div class="form-group">
-          <label for="c_email">Email Address *</label>
-          <input type="email" id="c_email" class="form-control" placeholder="alex@example.com" required>
-        </div>
-        <div class="form-group">
-          <label for="c_vehicle">Vehicle Year, Make &amp; Model</label>
-          <input type="text" id="c_vehicle" class="form-control" placeholder="e.g. 2020 Honda CR-V 1.5L Turbo">
-        </div>
-        <div class="form-group">
-          <label for="c_subject">Topic *</label>
-          <select id="c_subject" class="form-control" required>
-            <option value="">Select topic...</option>
-            <option value="fitment">OEM Part Number / Fitment Update</option>
-            <option value="install">Installation Step Clarification</option>
-            <option value="link">Broken Link / Page Issue</option>
-            <option value="other">General Feedback</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="c_msg">Details *</label>
-          <textarea id="c_msg" class="form-control" placeholder="Share the trim or part number detail..." required></textarea>
-        </div>
-        <button type="submit" class="btn" style="width:100%; text-align:center;">Send Message</button>
-      </form>
-    </div>
-  </div>
+{form_html}  </div>
 </main>"""
 
     return render_page_shell(
@@ -534,7 +541,7 @@ def render_reviews_page(ctx: dict[str, Any]) -> str:
   <div class="crumbs"><a href="/">Home</a> › Buying Criteria</div>
 
   <div class="disclosure">
-    <strong>Transparency Notice:</strong> As an Amazon Associate I earn from qualifying purchases. We evaluate filter options using published OEM dimensions, media specifications, and verified fitment rules rather than fabricated rating numbers.
+    <strong>Transparency Notice:</strong> As an Amazon Associate I earn from qualifying purchases. We evaluate filter options using published OEM dimensions, media specifications, and fitment rules rather than fabricated rating numbers.
   </div>
 
   <section style="margin:20px 0 10px;">

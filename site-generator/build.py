@@ -70,11 +70,11 @@ SITE_NAME = os.environ.get("NEXT_PUBLIC_SITE_NAME", "AutoFilterGuide")
 AMAZON_TAG = (
     os.environ.get("NEXT_PUBLIC_AMAZON_TAG", "").strip()
     or os.environ.get("AMAZON_PARTNER_TAG", "").strip()
-    or "autofilterguide-20"
 )
 AUTHOR_NAME = os.environ.get("SITE_AUTHOR_NAME", f"{SITE_NAME} Editorial Team")
 CONTACT_EMAIL = os.environ.get("SITE_CONTACT_EMAIL", "editorial@autofilterguide.com")
-LAST_UPDATED = datetime.now().strftime("%B %Y")
+# Edit by hand, only when the editorial pages are actually revised.
+LAST_UPDATED = "December 2026"
 CURRENT_YEAR = datetime.now().year
 
 DATA_DIR = BASE_DIR / "data"
@@ -101,7 +101,7 @@ def build_css_asset(dist_dir: Path) -> str:
     assets_dir.mkdir(parents=True, exist_ok=True)
     filename = "style.css"
     (assets_dir / filename).write_text(css_text, encoding="utf-8")
-    return f"assets/{filename}"
+    return f"/assets/{filename}"
 
 
 def expand_years_range(years_str: str) -> list[int]:
@@ -168,7 +168,7 @@ def render_footer(brand_disclaimer: str = "") -> str:
     <div class="footer-columns">
       <div class="footer-col">
         <h4>About {escape_html(SITE_NAME)}</h4>
-        <p>Independent automotive filter fitment directory and DIY maintenance reference. We cross-reference factory OEM catalog numbers and help drivers confirm exact compatibility before ordering.</p>
+        <p>Independent automotive filter fitment directory and DIY maintenance reference. Always confirm exact compatibility with your VIN before ordering.</p>
       </div>
       <div class="footer-col">
         <h4>Filter Guides</h4>
@@ -415,7 +415,7 @@ def render_vehicle_page(
         title = f"Best Cabin Air Filter for {years} {make} {model} (Fit Guide & Top Picks)"
         meta_desc = (
             f"Find the right cabin air filter for your {years} {make} {model}. "
-            f"OEM part number {oem}, verified top 3 picks, airflow direction tips, and installation steps."
+            f"OEM part number {oem}, top picks, airflow direction tips, and installation steps."
         )
         default_steps = [
             f"Access the cabin filter housing ({location}) and clear loose items from the glove box.",
@@ -450,15 +450,23 @@ def render_vehicle_page(
         else ""
     )
 
+    # Dates appear only when filled in by hand in cars.csv.
+    byline_parts = [f"By {AUTHOR_NAME}"]
+    if (row.get("updated") or "").strip():
+        byline_parts.append(f"Updated: {row['updated'].strip()}")
+    if (row.get("verified_date") or "").strip():
+        byline_parts.append(f"Fitment checked: {row['verified_date'].strip()}")
+    byline = escape_html(" · ".join(byline_parts))
+
     body = f"""<main class="wrap">
   <div class="crumbs"><a href="/">Home</a> › {escape_html(make)} › {escape_html(model)} › {escape_html(part_label)}</div>
 
   <div class="disclosure">
-    <strong>Transparency Notice:</strong> As an Amazon Associate I earn from qualifying purchases. We independently cross-reference OEM specifications and owner fitment data; links may earn a commission at zero extra cost to you.
+    <strong>Transparency Notice:</strong> As an Amazon Associate I earn from qualifying purchases. Confirm fitment for your vehicle before ordering; links may earn a commission at zero extra cost to you.
   </div>
 
   <h1>{escape_html(title)}</h1>
-  <p class="meta">By {escape_html(AUTHOR_NAME)} · Updated: {escape_html(LAST_UPDATED)} · Verified against OEM reference &amp; Amazon Fit Finder</p>
+  <p class="meta">{byline}</p>
 
   <section class="verdict">
     <p><strong>Short answer:</strong> {verdict_text}</p>
@@ -551,7 +559,7 @@ def render_home_page(
 ) -> str:
     title = f"{SITE_NAME} - Automotive Air Filter Fitment & Buyer's Guides"
     meta_desc = (
-        "Find the exact cabin and engine air filters for your vehicle. Cross-referenced OEM part numbers, "
+        "Find the exact cabin and engine air filters for your vehicle. OEM part number references, "
         "brand-neutral comparisons, and vehicle-specific DIY installation steps."
     )
 
@@ -604,13 +612,13 @@ def render_home_page(
 
     body = f"""<main class="wrap">
   <div class="disclosure">
-    <strong>Transparency Notice:</strong> As an Amazon Associate I earn from qualifying purchases. We independently cross-reference OEM fitment specifications to help drivers avoid ordering the wrong filter.
+    <strong>Transparency Notice:</strong> As an Amazon Associate I earn from qualifying purchases. Confirm fitment for your vehicle before ordering.
   </div>
 
   <section class="home-hero">
     <h1>Find the Exact Air Filter for Your Car.</h1>
     <p class="subtitle">
-      Verified OEM part numbers, brand-neutral filter comparisons, and vehicle-specific 5–10 minute DIY replacement guides.
+      OEM part number references, brand-neutral filter comparisons, and vehicle-specific 5–10 minute DIY replacement guides.
     </p>
 
     <div class="finder-card">
@@ -697,8 +705,8 @@ def render_home_page(
   <section class="value-strip">
     <div class="value-item">
       <span class="v-icon">📐</span>
-      <h4>Dual-Source Fitment Checks</h4>
-      <p>Every guide cross-references factory OEM part numbers with Amazon Automotive Parts Fit Finder.</p>
+      <h4>Check Before You Buy</h4>
+      <p>Match the OEM number to your VIN and use Amazon's Fit Finder.</p>
     </div>
     <div class="value-item">
       <span class="v-icon">🔧</span>
@@ -857,11 +865,9 @@ function filterCards() {{
 
 
 def generate_sitemap(urls: list[str]) -> str:
-    now_date = datetime.now().strftime("%Y-%m-%d")
     xml_items = "\n".join(
         f"""  <url>
     <loc>{escape_html(u)}</loc>
-    <lastmod>{now_date}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>"""
@@ -883,6 +889,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="AutoFilterGuide Static Site Generator")
     parser.add_argument("--refresh-api", action="store_true", help="Bypass Amazon API cache and re-fetch all ASINs.")
     args = parser.parse_args()
+
+    if not AMAZON_TAG:
+        sys.exit("ERROR: set AMAZON_PARTNER_TAG (or NEXT_PUBLIC_AMAZON_TAG) in .env before building.")
 
     print(f"🚀 Starting {SITE_NAME} Static Site Generator...")
     print(f"   Domain: {DOMAIN}")
