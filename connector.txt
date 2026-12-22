@@ -1,0 +1,5 @@
+ssh -R 2222:localhost:22 mylinux
+
+# mkdir -p ~/Workspace/luna-auto
+sshfs -p 2222 amy@localhost:/Users/amy/Workspace/luna-auto ~/Workspace/luna-auto -o reconnect,ServerAliveInterval=15
+cd ~/Workspace/luna-auto && opencode

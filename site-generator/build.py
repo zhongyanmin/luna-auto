@@ -95,15 +95,13 @@ def make_amazon_url(asin: str, tag: str = AMAZON_TAG) -> str:
 
 
 def build_css_asset(dist_dir: Path) -> str:
-    """Write hashed external stylesheet to `dist/assets/style.<hash>.css`."""
-    css_path = TEMPLATES_DIR / "style.css"
-    css_text = css_path.read_text(encoding="utf-8") if css_path.is_file() else ""
-    digest = hashlib.sha256(css_text.encode("utf-8")).hexdigest()[:8]
+    """Write stylesheet to `dist/assets/style.css`."""
+    css_text = (TEMPLATES_DIR / "style.css").read_text(encoding="utf-8")
     assets_dir = dist_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
-    filename = f"style.{digest}.css"
+    filename = "style.css"
     (assets_dir / filename).write_text(css_text, encoding="utf-8")
-    return f"/assets/{filename}"
+    return f"assets/{filename}"
 
 
 def expand_years_range(years_str: str) -> list[int]:

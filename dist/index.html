@@ -3,1269 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EPAuto Filter & Parts Finder - Automotive Air Filter Fitment & Buyer's Guides</title>
-<meta name="description" content="Quickly find the correct cabin and engine air filters for your car. Independent fitment charts, OEM part numbers, top Amazon picks, and 5-minute install instructions.">
-<link rel="canonical" href="https://epauto.us/">
-<style>/* EPAuto Official CSS - Light & Dark Mode, Responsive, Zero-dependency */
-:root {
-  --bg: #ffffff;
-  --surface: #f7f9fa;
-  --surface-hover: #eef2f5;
-  --text: #111827;
-  --text-secondary: #4b5563;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --line-strong: #d1d5db;
-  --primary: #0284c7;
-  --primary-hover: #0369a1;
-  --primary-light: #e0f2fe;
-  --primary-text: #ffffff;
-  --accent: #f59e0b;
-  --accent-light: #fef3c7;
-  --warn-bg: #fffbeb;
-  --warn-border: #fcd34d;
-  --warn-text: #92400e;
-  --success-bg: #ecfdf5;
-  --success-text: #065f46;
-  --card-border: #e2e8f0;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-hover: #334155;
-    --text: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --muted: #94a3b8;
-    --line: #334155;
-    --line-strong: #475569;
-    --primary: #38bdf8;
-    --primary-hover: #7dd3fc;
-    --primary-light: #082f49;
-    --primary-text: #0f172a;
-    --accent: #fbbf24;
-    --accent-light: #451a03;
-    --warn-bg: #2d2105;
-    --warn-border: #78350f;
-    --warn-text: #fde68a;
-    --success-bg: #064e3b;
-    --success-text: #a7f3d0;
-    --card-border: #334155;
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --surface-hover: #334155;
-  --text: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --muted: #94a3b8;
-  --line: #334155;
-  --line-strong: #475569;
-  --primary: #38bdf8;
-  --primary-hover: #7dd3fc;
-  --primary-light: #082f49;
-  --primary-text: #0f172a;
-  --accent: #fbbf24;
-  --accent-light: #451a03;
-  --warn-bg: #2d2105;
-  --warn-border: #78350f;
-  --warn-text: #fde68a;
-  --success-bg: #064e3b;
-  --success-text: #a7f3d0;
-  --card-border: #334155;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-
-.wrap {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Header & Nav */
-header.site {
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  backdrop-filter: blur(8px);
-}
-
-header.site .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 14px;
-  padding-bottom: 14px;
-}
-
-.logo {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-nav a {
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  transition: color 0.15s;
-}
-
-nav a:hover {
-  color: var(--primary);
-}
-
-.theme-toggle {
-  background: none;
-  border: 1px solid var(--line);
-  color: var(--text);
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  font-size: 14px;
-}
-
-/* Breadcrumbs & Disclosures */
-.crumbs {
-  font-size: 14px;
-  color: var(--muted);
-  margin-top: 20px;
-  margin-bottom: 8px;
-}
-
-.crumbs a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.crumbs a:hover {
-  text-decoration: underline;
-}
-
-.disclosure {
-  background: var(--surface);
-  border-left: 4px solid var(--primary);
-  padding: 12px 16px;
-  font-size: 14px;
-  color: var(--text-secondary);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  margin: 18px 0 24px;
-  line-height: 1.5;
-}
-
-/* Typography */
-h1 {
-  font-size: clamp(26px, 4.5vw, 36px);
-  font-weight: 800;
-  line-height: 1.22;
-  letter-spacing: -0.025em;
-  color: var(--text);
-  margin-bottom: 10px;
-}
-
-h2 {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  margin: 44px 0 16px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 8px;
-}
-
-h3 {
-  font-size: 19px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-p {
-  margin-bottom: 16px;
-  color: var(--text-secondary);
-}
-
-.meta {
-  font-size: 14px;
-  color: var(--muted);
-  margin-bottom: 24px;
-}
-
-/* Quick Answer / Verdict Box */
-.verdict {
-  background: var(--primary-light);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 22px;
-  margin: 24px 0 32px;
-  box-shadow: var(--shadow-sm);
-}
-
-.verdict p {
-  color: var(--text);
-  font-size: 17px;
-  margin-bottom: 16px;
-}
-
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--primary);
-  color: var(--primary-text);
-  text-decoration: none;
-  font-weight: 600;
-  padding: 11px 20px;
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.15s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.btn:hover {
-  background: var(--primary-hover);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
-}
-
-.btn.alt {
-  background: transparent;
-  color: var(--primary);
-  border: 1.5px solid var(--primary);
-  box-shadow: none;
-}
-
-.btn.alt:hover {
-  background: var(--surface-hover);
-}
-
-/* Tables */
-.table-scroll {
-  overflow-x: auto;
-  margin: 16px 0 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 520px;
-  font-size: 15px;
-  text-align: left;
-}
-
-th, td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-
-th {
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 600;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-tr:last-child td {
-  border-bottom: none;
-}
-
-/* Pick Card */
-.pick-card {
-  border: 1px solid var(--card-border);
-  background: var(--bg);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin: 22px 0;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.pick-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow);
-}
-
-.badge {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  background: var(--primary);
-  color: var(--primary-text);
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-}
-
-.badge.gold {
-  background: var(--accent);
-  color: #000;
-}
-
-.pros-cons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 14px 0 16px;
-}
-
-@media (max-width: 600px) {
-  .pros-cons {
-    grid-template-columns: 1fr;
-  }
-}
-
-.pros-cons > div {
-  background: var(--surface);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 15px;
-}
-
-.pros-cons b {
-  display: block;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 4px;
-}
-
-.pros-cons .pros b { color: #10b981; }
-.pros-cons .cons b { color: #f43f5e; }
-
-.best-for {
-  font-size: 15px;
-  margin-bottom: 16px;
-  color: var(--text-secondary);
-}
-
-/* Notes & Photos */
-.note-box {
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
-  color: var(--warn-text);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  margin: 18px 0;
-  font-size: 15.5px;
-}
-
-.photo-placeholder {
-  background: var(--surface);
-  border: 2px dashed var(--line-strong);
-  border-radius: var(--radius);
-  padding: 28px 16px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 14.5px;
-  margin: 16px 0;
-}
-
-/* Steps list */
-ol.steps {
-  padding-left: 22px;
-  margin-bottom: 24px;
-}
-
-ol.steps li {
-  margin-bottom: 12px;
-  color: var(--text-secondary);
-}
-
-/* FAQ Accordion */
-details {
-  border-bottom: 1px solid var(--line);
-  padding: 14px 0;
-}
-
-summary {
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 16.5px;
-  color: var(--text);
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-summary::-webkit-details-marker {
-  display: none;
-}
-
-summary::after {
-  content: "+";
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-details[open] summary::after {
-  content: "−";
-}
-
-details p {
-  margin: 10px 0 4px;
-  color: var(--text-secondary);
-  font-size: 15.5px;
-}
-
-/* Related Guides Grid */
-.related-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 16px 0 32px;
-}
-
-@media (max-width: 600px) {
-  .related-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.related-grid a {
-  display: block;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  transition: all 0.15s;
-}
-
-.related-grid a:hover {
-  background: var(--surface-hover);
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-/* Footer */
-footer {
-  margin-top: 60px;
-  border-top: 1px solid var(--line);
-  padding: 30px 0 50px;
-  font-size: 13.5px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-footer p {
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-
-footer a {
-  color: var(--muted);
-}
-
-/* =========================================
-   Home Page Dedicated Design System
-   ========================================= */
-.home-hero {
-  padding: 44px 0 32px;
-  text-align: center;
-  position: relative;
-}
-
-.home-hero h1 {
-  font-size: clamp(32px, 5.5vw, 46px);
-  font-weight: 850;
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  margin-bottom: 16px;
-  background: linear-gradient(135deg, var(--text) 40%, var(--primary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.home-hero p.subtitle {
-  font-size: 19px;
-  color: var(--text-secondary);
-  max-width: 650px;
-  margin: 0 auto 30px;
-  line-height: 1.55;
-}
-
-/* Interactive Vehicle Finder Box */
-.finder-card {
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 24px 28px;
-  box-shadow: var(--shadow);
-  margin: 0 auto 40px;
-  max-width: 720px;
-  text-align: left;
-}
-
-.finder-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  font-weight: 700;
-  font-size: 17px;
-  color: var(--text);
-}
-
-.finder-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 12px;
-}
-
-@media (max-width: 640px) {
-  .finder-controls {
-    grid-template-columns: 1fr;
-  }
-}
-
-.finder-select {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 15.5px;
-  font-weight: 500;
-  outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.finder-select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-light);
-}
-
-/* Quick Search Input */
-.search-bar-wrap {
-  margin: 20px 0 36px;
-  position: relative;
-}
-
-.search-input {
-  width: 100%;
-  padding: 14px 20px 14px 44px;
-  border-radius: 999px;
-  border: 1.5px solid var(--line);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 16px;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
-  outline: none;
-}
-
-.search-input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px var(--primary-light);
-}
-
-.search-icon {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-  font-size: 17px;
-}
-
-/* Trust / Value Props Strip */
-.value-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin: 36px 0 44px;
-}
-
-@media (max-width: 680px) {
-  .value-strip {
-    grid-template-columns: 1fr;
-  }
-}
-
-.value-item {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  text-align: left;
-}
-
-.value-item .v-icon {
-  font-size: 24px;
-  margin-bottom: 8px;
-  display: inline-block;
-}
-
-.value-item h4 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-
-.value-item p {
-  font-size: 14px;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.45;
-}
-
-/* Filter Type Badges Filter Pills */
-.filter-tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 24px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-}
-
-.tab-pill {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--text-secondary);
-  font-size: 14.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  white-space: nowrap;
-}
-
-.tab-pill:hover, .tab-pill.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--primary-text);
-}
-
-/* Grid of Vehicle Cards */
-.catalog-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 48px;
-}
-
-@media (max-width: 640px) {
-  .catalog-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.vehicle-card {
-  border: 1px solid var(--card-border);
-  background: var(--bg);
-  border-radius: var(--radius);
-  padding: 20px;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.vehicle-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary);
-  box-shadow: var(--shadow);
-}
-
-.vehicle-card .card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 10px;
-}
-
-.part-tag {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 3px 8px;
-  border-radius: 6px;
-}
-
-.part-tag.cabin {
-  background: var(--primary-light);
-  color: var(--primary);
-}
-
-.part-tag.engine {
-  background: var(--accent-light);
-  color: #b45309;
-}
-
-.vehicle-card h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-
-.vehicle-card .oem-spec {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-
-.vehicle-card .rec-pick {
-  font-size: 14px;
-  color: var(--text-secondary);
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.vehicle-card .rec-pick strong {
-  color: var(--primary);
-}
-
-/* Feature Spotlight Banners */
-.spotlight-card {
-  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-hover) 100%);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 28px;
-  margin-bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: var(--shadow-sm);
-}
-
-.spotlight-card h3 {
-  font-size: 21px;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-
-.spotlight-card p {
-  margin-bottom: 12px;
-  color: var(--text-secondary);
-}
-
-
-/* ==========================================================================
-   EPAuto Amazon Store Categories & Information Sections
-   ========================================================================== */
-
-/* Category Grid on Home Page */
-.category-showcase {
-  margin: 40px 0 20px;
-}
-
-.category-showcase h2 {
-  font-size: 26px;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-
-.category-showcase p.subhead {
-  color: var(--text-secondary);
-  margin-bottom: 24px;
-}
-
-.cat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  margin-bottom: 30px;
-}
-
-.cat-card {
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  box-shadow: var(--shadow-sm);
-  text-decoration: none;
-  color: inherit;
-}
-
-.cat-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--primary);
-  box-shadow: var(--shadow);
-}
-
-.cat-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
-}
-
-.cat-icon {
-  font-size: 32px;
-  width: 52px;
-  height: 52px;
-  background: var(--primary-light);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.cat-card h3 {
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0 0 4px 0;
-}
-
-.cat-card p {
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 14px;
-}
-
-.cat-items {
-  font-size: 13px;
-  color: var(--muted);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  padding: 8px 12px;
-  border-radius: 8px;
-  margin-bottom: 16px;
-}
-
-.cat-action {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--primary);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Reviews Page & Section */
-.rating-summary-banner {
-  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-hover) 100%);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 32px;
-  margin: 28px 0;
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 32px;
-  align-items: center;
-}
-
-@media (max-width: 700px) {
-  .rating-summary-banner {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 20px;
-    padding: 24px;
-  }
-}
-
-.big-rating-number {
-  font-size: 56px;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-
-.star-rating {
-  color: #f59e0b;
-  font-size: 20px;
-  letter-spacing: 2px;
-  margin-bottom: 6px;
-}
-
-.stat-pills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 16px;
-}
-
-.stat-pill-item {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-}
-
-.stat-pill-item .val {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--primary);
-}
-
-.stat-pill-item .lbl {
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
-  margin: 24px 0 40px;
-}
-
-.review-card {
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: 14px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.review-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.reviewer-name {
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.verified-tag {
-  background: var(--success-bg);
-  color: var(--success-text);
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 20px;
-}
-
-.review-product-tag {
-  font-size: 13px;
-  color: var(--primary);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.review-body {
-  font-size: 14.5px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.review-date {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* Contact Page */
-.contact-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin: 32px 0 48px;
-}
-
-@media (max-width: 768px) {
-  .contact-container {
-    grid-template-columns: 1fr;
-  }
-}
-
-.contact-card-info {
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 28px;
-}
-
-.contact-item {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.contact-item-icon {
-  font-size: 24px;
-  width: 44px;
-  height: 44px;
-  background: var(--primary-light);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.contact-item-text h4 {
-  margin: 0 0 4px;
-  font-size: 16px;
-  color: var(--text);
-}
-
-.contact-item-text p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-.contact-form-box {
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 28px;
-}
-
-.form-group {
-  margin-bottom: 18px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: var(--text);
-}
-
-.form-control {
-  width: 100%;
-  padding: 12px 14px;
-  font-size: 15px;
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
-  box-sizing: border-box;
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-
-textarea.form-control {
-  min-height: 110px;
-  resize: vertical;
-}
-
-/* About Page */
-.about-hero {
-  text-align: center;
-  max-width: 680px;
-  margin: 24px auto 40px;
-}
-
-.about-features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin: 32px 0 40px;
-}
-
-.about-feature-item {
-  background: var(--surface);
-  border: 1px solid var(--card-border);
-  border-radius: 14px;
-  padding: 22px;
-  text-align: center;
-}
-
-.about-feature-item .icon {
-  font-size: 36px;
-  margin-bottom: 12px;
-}
-
-.about-feature-item h4 {
-  font-size: 17px;
-  margin: 0 0 8px;
-  color: var(--text);
-}
-
-.about-feature-item p {
-  font-size: 13.5px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Enhanced Footer Navigation */
-footer.site-footer-rich {
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-  margin-top: 60px;
-  padding: 44px 0 28px;
-}
-
-.footer-columns {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.2fr;
-  gap: 32px;
-  margin-bottom: 36px;
-}
-
-@media (max-width: 800px) {
-  .footer-columns {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 500px) {
-  .footer-columns {
-    grid-template-columns: 1fr;
-  }
-}
-
-.footer-col h4 {
-  font-size: 15px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text);
-  margin: 0 0 16px;
-}
-
-.footer-col p {
-  font-size: 13.5px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin: 0 0 14px;
-}
-
-.footer-col ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-col ul li {
-  margin-bottom: 9px;
-}
-
-.footer-col ul li a {
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: 14px;
-  transition: color 0.15s ease;
-}
-
-.footer-col ul li a:hover {
-  color: var(--primary);
-  text-decoration: underline;
-}
-
-.footer-bottom-bar {
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 13px;
-  color: var(--muted);
-}
-</style>
+<title>AutoFilterGuide - Automotive Air Filter Fitment &amp; Buyer&#x27;s Guides</title>
+<meta name="description" content="Find the exact cabin and engine air filters for your vehicle. Cross-referenced OEM part numbers, brand-neutral comparisons, and vehicle-specific DIY installation steps.">
+<link rel="canonical" href="https://autofilterguide.com/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AutoFilterGuide", "url": "https://autofilterguide.com/"}</script>
 </head>
 <body>
-
 <header class="site">
   <div class="wrap">
-    <a href="/" class="logo"><span>🚗</span> EPAuto Filter & Parts Finder</a>
-    <nav>
-      <a href="/#categories">Categories</a>
+    <a href="/" class="logo"><span>🚗</span> AutoFilterGuide</a>
+    <nav aria-label="Primary Navigation">
       <a href="/#vehicles">Vehicle Finder</a>
-      <a href="/reviews/">Reviews</a>
+      <a href="/#guides">Guides</a>
+      <a href="/reviews/">Buying Criteria</a>
       <a href="/faq/">FAQ</a>
-      <a href="/about-us/">About Us</a>
+      <a href="/about-us/">About</a>
       <a href="/contact-us/">Contact</a>
     </nav>
   </div>
 </header>
-
 <main class="wrap">
   <div class="disclosure">
-    <strong>Transparency Notice:</strong> As an Amazon Associate I earn from qualifying purchases. We independently verify fitment data and OEM specifications to save you time and prevent costly mis-orders.
+    <strong>Transparency Notice:</strong> As an Amazon Associate I earn from qualifying purchases. We independently cross-reference OEM fitment specifications to help drivers avoid ordering the wrong filter.
   </div>
 
   <section class="home-hero">
-    <h1>Never Buy the Wrong Car Filter Again.</h1>
+    <h1>Find the Exact Air Filter for Your Car.</h1>
     <p class="subtitle">
-      Find precision OEM part numbers, verified top Amazon replacements, and 10-minute DIY step-by-step guides for your vehicle.
+      Verified OEM part numbers, brand-neutral filter comparisons, and vehicle-specific 5–10 minute DIY replacement guides.
     </p>
 
-    <!-- Interactive Vehicle Finder Widget -->
     <div class="finder-card">
       <div class="finder-header">
         <span>🔍</span>
@@ -1284,127 +52,104 @@ footer.site-footer-rich {
     </div>
   </section>
 
-  <!-- EPAuto Official Store Product Categories Showcase (from Amazon Store) -->
   <section id="categories" class="category-showcase">
-    <h2>Explore EPAuto Product Categories</h2>
-    <p class="subhead">Engineered to exact OEM factory dimensions with premium materials at everyday DIY prices. Sourced from the <a href="https://www.amazon.com/stores/page/F849A521-E98B-4A88-A43D-95E6BBCC7221?tag=epauto-20" target="_blank" rel="nofollow sponsored noopener"><strong>Official EPAuto Amazon Storefront</strong></a>.</p>
+    <h2>Filter Categories &amp; Buying Resources</h2>
+    <p class="subhead">Explore cabin and engine air filter guides organized by vehicle fitment, filtration media, and brand specifications.</p>
 
     <div class="cat-grid">
-      <!-- 1. Cabin Air Filters -->
-      <a href="/#vehicles" class="cat-card">
+      <a href="/#vehicles" class="cat-card" onclick="setTab('cabin', document.querySelector('[data-tab=cabin]'))">
         <div>
           <div class="cat-header">
             <span class="cat-icon">🚗</span>
             <div>
               <h3>Cabin Air Filters</h3>
-              <span class="badge" style="background:var(--primary-light); color:var(--primary); font-size:11.5px; padding:2px 8px;">CP Series</span>
+              <span class="badge" style="background:var(--primary-light); color:var(--primary); font-size:11.5px; padding:2px 8px;">HVAC &amp; Odor Defense</span>
             </div>
           </div>
-          <p>Multi-stage filtration infused with coconut-shell activated carbon and baking soda. Absorbs road exhaust, seasonal pollen, and musty AC odors before they reach your lungs.</p>
-          <div class="cat-items">
-            <strong>Popular Models:</strong> CP134 (Honda/Acura), CP285 (Toyota/Lexus), CP557 (Ford), CP819 (Nissan)
-          </div>
+          <p>Particulate, activated carbon, and HEPA filters for interior HVAC systems. Helps capture road dust, pollen, and traffic exhaust odors.</p>
         </div>
-        <div class="cat-action">Find Your Vehicle Cabin Filter →</div>
+        <div class="cat-action">Browse Cabin Filter Guides →</div>
       </a>
 
-      <!-- 2. Engine Air Filters -->
-      <a href="/#vehicles" class="cat-card">
+      <a href="/#vehicles" class="cat-card" onclick="setTab('engine', document.querySelector('[data-tab=engine]'))">
         <div>
           <div class="cat-header">
             <span class="cat-icon">⚙️</span>
             <div>
               <h3>Engine Air Filters</h3>
-              <span class="badge" style="background:var(--accent-light); color:var(--warn-text); font-size:11.5px; padding:2px 8px;">GP Series</span>
+              <span class="badge" style="background:var(--accent-light); color:var(--warn-text); font-size:11.5px; padding:2px 8px;">Intake Protection</span>
             </div>
           </div>
-          <p>High-efficiency pleated cellulose media with molded polyurethane perimeter gaskets. Protects engine cylinders, valves, and turbochargers from abrasive road dust.</p>
-          <div class="cat-items">
-            <strong>Popular Models:</strong> GP073 (CR-V/Civic), GP619 (Camry/RAV4), GP190 (Accord), GP558 (F-150)
-          </div>
+          <p>OEM-spec pleated cellulose and reusable intake filters protecting engine cylinders, MAF sensors, and turbochargers from abrasive grit.</p>
         </div>
-        <div class="cat-action">Browse Engine Intake Filters →</div>
+        <div class="cat-action">Browse Engine Filter Guides →</div>
       </a>
 
-      <!-- 3. Tire Care & Compressors -->
-      <a href="https://www.amazon.com/stores/page/F849A521-E98B-4A88-A43D-95E6BBCC7221?tag=epauto-20" target="_blank" rel="nofollow sponsored noopener" class="cat-card">
+      <a href="/how-to-tell-when-to-replace-cabin-air-filter/" class="cat-card">
         <div>
           <div class="cat-header">
-            <span class="cat-icon">🛞</span>
+            <span class="cat-icon">🛠️</span>
             <div>
-              <h3>Tire Care & Compressors</h3>
-              <span class="badge" style="background:var(--success-bg); color:var(--success-text); font-size:11.5px; padding:2px 8px;">Amazon Bestseller</span>
+              <h3>Replacement Guides</h3>
+              <span class="badge" style="background:var(--success-bg); color:var(--success-text); font-size:11.5px; padding:2px 8px;">DIY Basics</span>
             </div>
           </div>
-          <p>12V DC portable digital tire inflator pumps and tire pressure gauges. Fast inflation with auto shut-off, emergency LED flashlight, and adapters for balls and inflatables.</p>
-          <div class="cat-items">
-            <strong>Highlights:</strong> 12V 100 PSI Air Pump, Digital & Analog Gauges, Heavy Duty Brass Chucks
-          </div>
+          <p>Learn the 7 clear warning signs of a clogged cabin filter, when to inspect your engine intake filter, and how to read airflow arrows.</p>
         </div>
-        <div class="cat-action">Shop Tire Compressors on Amazon ↗</div>
+        <div class="cat-action">Read Maintenance Guide →</div>
       </a>
 
-      <!-- 4. Automotive Tools & Wrenches -->
-      <a href="https://www.amazon.com/stores/page/F849A521-E98B-4A88-A43D-95E6BBCC7221?tag=epauto-20" target="_blank" rel="nofollow sponsored noopener" class="cat-card">
+      <a href="/fram-vs-bosch-vs-mann-cabin-air-filter/" class="cat-card">
         <div>
           <div class="cat-header">
-            <span class="cat-icon">🔧</span>
+            <span class="cat-icon">⚖️</span>
             <div>
-              <h3>Tools & Equipment</h3>
-              <span class="badge" style="background:var(--primary-light); color:var(--primary); font-size:11.5px; padding:2px 8px;">NIST Certified</span>
+              <h3>Brand Comparisons</h3>
+              <span class="badge" style="background:var(--primary-light); color:var(--primary); font-size:11.5px; padding:2px 8px;">Media Specs</span>
             </div>
           </div>
-          <p>Precision click-stop torque wrenches (1/4", 3/8", 1/2" drives), chrome vanadium socket sets, breaker bars, and spill-free coolant filling funnel kits for DIY maintenance.</p>
-          <div class="cat-items">
-            <strong>Highlights:</strong> 1/2" Drive Click Torque Wrench, Spill-Free Funnel Kit, Metric Sockets
-          </div>
+          <p>Side-by-side breakdown of Fram Fresh Breeze, Bosch HEPA, and Mann FreciousPlus across media construction, fitment, and value.</p>
         </div>
-        <div class="cat-action">Shop EPAuto Garage Tools on Amazon ↗</div>
+        <div class="cat-action">Compare Filter Brands →</div>
       </a>
     </div>
   </section>
 
-  <!-- Value & Trust Props -->
   <section class="value-strip">
     <div class="value-item">
       <span class="v-icon">📐</span>
-      <h4>100% Fitment Accuracy</h4>
-      <p>Every guide cross-checked with factory OEM parts catalogs and Amazon Fit Finder.</p>
+      <h4>Dual-Source Fitment Checks</h4>
+      <p>Every guide cross-references factory OEM part numbers with Amazon Automotive Parts Fit Finder.</p>
     </div>
     <div class="value-item">
-      <span class="v-icon">💰</span>
-      <h4>Save $50–$90 per Swap</h4>
-      <p>Dealerships charge $80+ for a 5-minute job you can do yourself for under $18.</p>
+      <span class="v-icon">🔧</span>
+      <h4>Model-Specific DIY Steps</h4>
+      <p>Documented clip locations, 7mm bolt notes, and airflow arrow directions for each vehicle.</p>
     </div>
     <div class="value-item">
       <span class="v-icon">🌿</span>
-      <h4>Odor & Particle Defense</h4>
-      <p>Side-by-side breakdowns of standard paper vs. activated carbon and HEPA media.</p>
+      <h4>Media-Focused Advice</h4>
+      <p>Clear breakdowns of standard paper vs. activated carbon and HEPA cabin filtration.</p>
     </div>
   </section>
 
-  <!-- Vehicle Directory Section with Real-Time Search & Tabs -->
   <section id="vehicles">
     <h2>Vehicle Filter Directory</h2>
-    <p>Browse by vehicle or type to find exact part dimensions and recommended upgrades:</p>
+    <p>Search by make, model, year (e.g. <code>2020 Honda</code>), or OEM part number:</p>
 
-    <!-- Quick Search Input -->
     <div class="search-bar-wrap">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="Search by vehicle (e.g. Camry, CR-V, F-150, or OEM part)..." oninput="filterCards()">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by vehicle, year, or OEM part (e.g., 2020 CR-V, Camry, 87139)..." oninput="filterCards()">
     </div>
 
-    <!-- Category Tabs -->
     <div class="filter-tabs">
-      <button class="tab-pill active" onclick="setTab('all', this)">All Filters</button>
-      <button class="tab-pill" onclick="setTab('cabin', this)">Cabin Air Filters (AC/Heat)</button>
-      <button class="tab-pill" onclick="setTab('engine', this)">Engine Air Filters (Intake)</button>
+      <button class="tab-pill active" data-tab="all" onclick="setTab('all', this)">All Filters</button>
+      <button class="tab-pill" data-tab="cabin" onclick="setTab('cabin', this)">Cabin Air Filters</button>
+      <button class="tab-pill" data-tab="engine" onclick="setTab('engine', this)">Engine Air Filters</button>
     </div>
 
-    <!-- Cards Grid -->
     <div id="catalogGrid" class="catalog-grid">
-      
-<a href="/honda-cr-v-cabin-air-filter/" class="vehicle-card" data-make="Honda" data-type="cabin" data-search="honda cr-v 2017–2022 cabin air filter 80292-tf0-g01">
+      <a href="/honda-cr-v-cabin-air-filter/" class="vehicle-card" data-make="Honda" data-type="cabin" data-years="2017 2018 2019 2020 2021 2022" data-search="honda cr-v 2017–2022 2017 2018 2019 2020 2021 2022 cabin air filter 80292-tf0-g01">
   <div>
     <div class="card-top">
       <span class="part-tag cabin">Cabin Filter</span>
@@ -1414,12 +159,10 @@ footer.site-footer-rich {
     <div class="oem-spec">Factory OEM: <code>80292-TF0-G01</code></div>
   </div>
   <div class="rec-pick">
-    <span>Top Pick: <strong>EPAuto CP134 Premium Activat...</strong></span>
+    <span>Top Pick: <strong>EPAuto CP134 Premium Activated C...</strong></span>
     <span>Guide →</span>
   </div>
-</a>
-
-<a href="/toyota-camry-cabin-air-filter/" class="vehicle-card" data-make="Toyota" data-type="cabin" data-search="toyota camry 2018–2024 cabin air filter 87139-0e040 / 87139-58010">
+</a><a href="/toyota-camry-cabin-air-filter/" class="vehicle-card" data-make="Toyota" data-type="cabin" data-years="2018 2019 2020 2021 2022 2023 2024" data-search="toyota camry 2018–2024 2018 2019 2020 2021 2022 2023 2024 cabin air filter 87139-0e040 / 87139-58010">
   <div>
     <div class="card-top">
       <span class="part-tag cabin">Cabin Filter</span>
@@ -1429,12 +172,10 @@ footer.site-footer-rich {
     <div class="oem-spec">Factory OEM: <code>87139-0E040 / 87139-58010</code></div>
   </div>
   <div class="rec-pick">
-    <span>Top Pick: <strong>Spearhead Breathe Easy BE-13...</strong></span>
+    <span>Top Pick: <strong>Spearhead Breathe Easy BE-139 Ca...</strong></span>
     <span>Guide →</span>
   </div>
-</a>
-
-<a href="/toyota-rav4-cabin-air-filter/" class="vehicle-card" data-make="Toyota" data-type="cabin" data-search="toyota rav4 2019–2024 cabin air filter 87139-0e040">
+</a><a href="/toyota-rav4-cabin-air-filter/" class="vehicle-card" data-make="Toyota" data-type="cabin" data-years="2019 2020 2021 2022 2023 2024" data-search="toyota rav4 2019–2024 2019 2020 2021 2022 2023 2024 cabin air filter 87139-0e040">
   <div>
     <div class="card-top">
       <span class="part-tag cabin">Cabin Filter</span>
@@ -1444,12 +185,10 @@ footer.site-footer-rich {
     <div class="oem-spec">Factory OEM: <code>87139-0E040</code></div>
   </div>
   <div class="rec-pick">
-    <span>Top Pick: <strong>Spearhead Breathe Easy BE-13...</strong></span>
+    <span>Top Pick: <strong>Spearhead Breathe Easy BE-139</strong></span>
     <span>Guide →</span>
   </div>
-</a>
-
-<a href="/honda-civic-cabin-air-filter/" class="vehicle-card" data-make="Honda" data-type="cabin" data-search="honda civic 2016–2021 cabin air filter 80292-tba-a11 / 80292-tf0-g01">
+</a><a href="/honda-civic-cabin-air-filter/" class="vehicle-card" data-make="Honda" data-type="cabin" data-years="2016 2017 2018 2019 2020 2021" data-search="honda civic 2016–2021 2016 2017 2018 2019 2020 2021 cabin air filter 80292-tba-a11 / 80292-tf0-g01">
   <div>
     <div class="card-top">
       <span class="part-tag cabin">Cabin Filter</span>
@@ -1459,12 +198,10 @@ footer.site-footer-rich {
     <div class="oem-spec">Factory OEM: <code>80292-TBA-A11 / 80292-TF0-G01</code></div>
   </div>
   <div class="rec-pick">
-    <span>Top Pick: <strong>EPAuto CP134 Carbon Filter...</strong></span>
+    <span>Top Pick: <strong>EPAuto CP134 Carbon Filter</strong></span>
     <span>Guide →</span>
   </div>
-</a>
-
-<a href="/ford-f150-cabin-air-filter/" class="vehicle-card" data-make="Ford" data-type="cabin" data-search="ford f-150 2015–2020 cabin air filter fl3z-19n619-a / fp-79">
+</a><a href="/ford-f150-cabin-air-filter/" class="vehicle-card" data-make="Ford" data-type="cabin" data-years="2015 2016 2017 2018 2019 2020" data-search="ford f-150 2015–2020 2015 2016 2017 2018 2019 2020 cabin air filter fl3z-19n619-a / fp-79">
   <div>
     <div class="card-top">
       <span class="part-tag cabin">Cabin Filter</span>
@@ -1474,12 +211,10 @@ footer.site-footer-rich {
     <div class="oem-spec">Factory OEM: <code>FL3Z-19N619-A / FP-79</code></div>
   </div>
   <div class="rec-pick">
-    <span>Top Pick: <strong>Motorcraft FP79 OEM Carbon F...</strong></span>
+    <span>Top Pick: <strong>Motorcraft FP79 OEM Carbon Filte...</strong></span>
     <span>Guide →</span>
   </div>
-</a>
-
-<a href="/toyota-camry-engine-air-filter/" class="vehicle-card" data-make="Toyota" data-type="engine" data-search="toyota camry 2018–2024 engine air filter 17801-f0020 / 17801-25020">
+</a><a href="/toyota-camry-engine-air-filter/" class="vehicle-card" data-make="Toyota" data-type="engine" data-years="2018 2019 2020 2021 2022 2023 2024" data-search="toyota camry 2018–2024 2018 2019 2020 2021 2022 2023 2024 engine air filter 17801-f0020 / 17801-25020">
   <div>
     <div class="card-top">
       <span class="part-tag engine">Engine Filter</span>
@@ -1489,12 +224,10 @@ footer.site-footer-rich {
     <div class="oem-spec">Factory OEM: <code>17801-F0020 / 17801-25020</code></div>
   </div>
   <div class="rec-pick">
-    <span>Top Pick: <strong>ECOGARD XA10619 Premium Engi...</strong></span>
+    <span>Top Pick: <strong>ECOGARD XA10619 Premium Engine F...</strong></span>
     <span>Guide →</span>
   </div>
-</a>
-
-<a href="/honda-cr-v-engine-air-filter/" class="vehicle-card" data-make="Honda" data-type="engine" data-search="honda cr-v 2017–2022 engine air filter 17220-5aa-a00">
+</a><a href="/honda-cr-v-engine-air-filter/" class="vehicle-card" data-make="Honda" data-type="engine" data-years="2017 2018 2019 2020 2021 2022" data-search="honda cr-v 2017–2022 2017 2018 2019 2020 2021 2022 engine air filter 17220-5aa-a00">
   <div>
     <div class="card-top">
       <span class="part-tag engine">Engine Filter</span>
@@ -1504,33 +237,31 @@ footer.site-footer-rich {
     <div class="oem-spec">Factory OEM: <code>17220-5AA-A00</code></div>
   </div>
   <div class="rec-pick">
-    <span>Top Pick: <strong>EPAuto GP073 Engine Air Filt...</strong></span>
+    <span>Top Pick: <strong>EPAuto GP073 Engine Air Filter</strong></span>
     <span>Guide →</span>
   </div>
 </a>
-
     </div>
     <div id="noResults" style="display:none; text-align:center; padding:40px 0; color:var(--muted);">
       <p style="font-size:18px;">No matching vehicles found.</p>
-      <p style="font-size:14px;">Try searching with a shorter model name or browse our general guides below.</p>
+      <p style="font-size:14px;">Try a shorter keyword or clear the category tab filter.</p>
     </div>
   </section>
 
-  <!-- Featured Maintenance & Brand Comparisons -->
   <section id="guides">
-    <h2>Featured Guides & Teardowns</h2>
+    <h2>Featured Maintenance &amp; Comparison Guides</h2>
     <div class="related-grid" style="margin-top:20px;">
       <a href="/how-to-tell-when-to-replace-cabin-air-filter/" class="spotlight-card" style="text-decoration:none;">
         <span class="badge gold" style="width:fit-content;">Maintenance Guide</span>
         <h3>7 Signs Your Cabin Air Filter Needs Replacing →</h3>
-        <p>Musty AC odor? Weak vent velocity? Foggy windows that won't clear? Here is how to test your filter with a bright light and save $70 on service.</p>
+        <p>Weak vent velocity, musty AC odors, or slow windshield defogging? Learn how to inspect your filter and what happens when it is neglected.</p>
         <span style="font-size:14px; font-weight:600; color:var(--primary);">Read 5-min guide →</span>
       </a>
 
       <a href="/fram-vs-bosch-vs-mann-cabin-air-filter/" class="spotlight-card" style="text-decoration:none;">
         <span class="badge" style="width:fit-content;">Brand Comparison</span>
         <h3>Fram vs. Bosch vs. Mann: Which Brand Is Worth It? →</h3>
-        <p>We tore down the media pleats and carbon granulate thickness of the top three aftermarket manufacturers. Here's which one fits your driving style.</p>
+        <p>Compare baking-soda carbon, meltblown HEPA, and biofunctional OE filter media side by side.</p>
         <span style="font-size:14px; font-weight:600; color:var(--primary);">Read full comparison →</span>
       </a>
     </div>
@@ -1538,7 +269,7 @@ footer.site-footer-rich {
 </main>
 
 <script>
-const vehicles = [{"slug": "honda-cr-v-cabin-air-filter", "make": "Honda", "model": "CR-V", "years": "2017\u20132022", "part": "Cabin Air Filter", "type": "cabin", "oem": "80292-TF0-G01", "pick": "EPAuto CP134 Premium Activated Carbon", "badge": "Best Overall"}, {"slug": "toyota-camry-cabin-air-filter", "make": "Toyota", "model": "Camry", "years": "2018\u20132024", "part": "Cabin Air Filter", "type": "cabin", "oem": "87139-0E040 / 87139-58010", "pick": "Spearhead Breathe Easy BE-139 Carbon", "badge": "Best Overall"}, {"slug": "toyota-rav4-cabin-air-filter", "make": "Toyota", "model": "RAV4", "years": "2019\u20132024", "part": "Cabin Air Filter", "type": "cabin", "oem": "87139-0E040", "pick": "Spearhead Breathe Easy BE-139", "badge": "Best Overall"}, {"slug": "honda-civic-cabin-air-filter", "make": "Honda", "model": "Civic", "years": "2016\u20132021", "part": "Cabin Air Filter", "type": "cabin", "oem": "80292-TBA-A11 / 80292-TF0-G01", "pick": "EPAuto CP134 Carbon Filter", "badge": "Best Overall"}, {"slug": "ford-f150-cabin-air-filter", "make": "Ford", "model": "F-150", "years": "2015\u20132020", "part": "Cabin Air Filter", "type": "cabin", "oem": "FL3Z-19N619-A / FP-79", "pick": "Motorcraft FP79 OEM Carbon Filter", "badge": "Best OEM Match"}, {"slug": "toyota-camry-engine-air-filter", "make": "Toyota", "model": "Camry", "years": "2018\u20132024", "part": "Engine Air Filter", "type": "engine", "oem": "17801-F0020 / 17801-25020", "pick": "ECOGARD XA10619 Premium Engine Filter", "badge": "Best Overall"}, {"slug": "honda-cr-v-engine-air-filter", "make": "Honda", "model": "CR-V", "years": "2017\u20132022", "part": "Engine Air Filter", "type": "engine", "oem": "17220-5AA-A00", "pick": "EPAuto GP073 Engine Air Filter", "badge": "Best Value"}];
+const vehicles = [{"slug": "honda-cr-v-cabin-air-filter", "make": "Honda", "model": "CR-V", "years": "2017–2022", "years_list": [2017, 2018, 2019, 2020, 2021, 2022], "part": "Cabin Air Filter", "type": "cabin", "oem": "80292-TF0-G01", "pick": "EPAuto CP134 Premium Activated Carbon", "badge": "Best Overall"}, {"slug": "toyota-camry-cabin-air-filter", "make": "Toyota", "model": "Camry", "years": "2018–2024", "years_list": [2018, 2019, 2020, 2021, 2022, 2023, 2024], "part": "Cabin Air Filter", "type": "cabin", "oem": "87139-0E040 / 87139-58010", "pick": "Spearhead Breathe Easy BE-139 Carbon", "badge": "Best Overall"}, {"slug": "toyota-rav4-cabin-air-filter", "make": "Toyota", "model": "RAV4", "years": "2019–2024", "years_list": [2019, 2020, 2021, 2022, 2023, 2024], "part": "Cabin Air Filter", "type": "cabin", "oem": "87139-0E040", "pick": "Spearhead Breathe Easy BE-139", "badge": "Best Overall"}, {"slug": "honda-civic-cabin-air-filter", "make": "Honda", "model": "Civic", "years": "2016–2021", "years_list": [2016, 2017, 2018, 2019, 2020, 2021], "part": "Cabin Air Filter", "type": "cabin", "oem": "80292-TBA-A11 / 80292-TF0-G01", "pick": "EPAuto CP134 Carbon Filter", "badge": "Best Overall"}, {"slug": "ford-f150-cabin-air-filter", "make": "Ford", "model": "F-150", "years": "2015–2020", "years_list": [2015, 2016, 2017, 2018, 2019, 2020], "part": "Cabin Air Filter", "type": "cabin", "oem": "FL3Z-19N619-A / FP-79", "pick": "Motorcraft FP79 OEM Carbon Filter", "badge": "Best OEM Match"}, {"slug": "toyota-camry-engine-air-filter", "make": "Toyota", "model": "Camry", "years": "2018–2024", "years_list": [2018, 2019, 2020, 2021, 2022, 2023, 2024], "part": "Engine Air Filter", "type": "engine", "oem": "17801-F0020 / 17801-25020", "pick": "ECOGARD XA10619 Premium Engine Filter", "badge": "Best Overall"}, {"slug": "honda-cr-v-engine-air-filter", "make": "Honda", "model": "CR-V", "years": "2017–2022", "years_list": [2017, 2018, 2019, 2020, 2021, 2022], "part": "Engine Air Filter", "type": "engine", "oem": "17220-5AA-A00", "pick": "EPAuto GP073 Engine Air Filter", "badge": "Best Value"}];
 let currentTab = 'all';
 
 function onMakeChange() {
@@ -1554,14 +285,13 @@ function onMakeChange() {
   }
 
   const matched = vehicles.filter(v => v.make === make);
-  const seenModels = new Set();
+  const seenSlugs = new Set();
   matched.forEach(v => {
-    const key = v.model + ' (' + v.years + ' - ' + (v.type === 'cabin' ? 'Cabin' : 'Engine') + ')';
-    if (!seenModels.has(v.slug)) {
-      seenModels.add(v.slug);
+    if (!seenSlugs.has(v.slug)) {
+      seenSlugs.add(v.slug);
       const opt = document.createElement('option');
       opt.value = v.slug;
-      opt.textContent = key;
+      opt.textContent = v.model + ' (' + v.years + ' - ' + (v.type === 'cabin' ? 'Cabin' : 'Engine') + ')';
       modelSelect.appendChild(opt);
     }
   });
@@ -1585,18 +315,27 @@ function goToVehicle() {
 function setTab(tab, el) {
   currentTab = tab;
   document.querySelectorAll('.tab-pill').forEach(btn => btn.classList.remove('active'));
-  el.classList.add('active');
+  if (el) el.classList.add('active');
   filterCards();
 }
 
 function filterCards() {
-  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const raw = document.getElementById('searchInput').value.trim().toLowerCase();
+  const tokens = raw ? raw.split(/\s+/).filter(Boolean) : [];
   const cards = document.querySelectorAll('.vehicle-card');
   let visibleCount = 0;
 
   cards.forEach(card => {
     const typeMatch = (currentTab === 'all') || (card.getAttribute('data-type') === currentTab);
-    const textMatch = !query || card.getAttribute('data-search').includes(query);
+    const searchStr = card.getAttribute('data-search') || '';
+    const yearsList = (card.getAttribute('data-years') || '').split(/\s+/).filter(Boolean);
+
+    const textMatch = tokens.every(tok => {
+      if (/^(19|20)\d{2}$/.test(tok)) {
+        return yearsList.includes(tok);
+      }
+      return searchStr.includes(tok);
+    });
 
     if (typeMatch && textMatch) {
       card.style.display = 'flex';
@@ -1609,50 +348,44 @@ function filterCards() {
   document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
 }
 </script>
-
-
 <footer class="site-footer-rich">
   <div class="wrap">
     <div class="footer-columns">
       <div class="footer-col">
-        <h4>About EPAuto Filter & Parts Finder</h4>
-        <p>Independent automotive filter fitment directory and DIY maintenance guide. We cross-reference official OEM catalog numbers and recommend proven top replacements including EPAuto, Bosch, and Fram.</p>
-        <p style="font-size:13px; color:var(--muted);"><a href="https://www.amazon.com/stores/page/F849A521-E98B-4A88-A43D-95E6BBCC7221?tag=epauto-20" target="_blank" rel="nofollow sponsored noopener" style="color:var(--primary); font-weight:600;">Visit Official EPAuto Store on Amazon →</a></p>
+        <h4>About AutoFilterGuide</h4>
+        <p>Independent automotive filter fitment directory and DIY maintenance reference. We cross-reference factory OEM catalog numbers and help drivers confirm exact compatibility before ordering.</p>
       </div>
       <div class="footer-col">
-        <h4>Product Categories</h4>
+        <h4>Filter Guides</h4>
         <ul>
-          <li><a href="/#categories">Cabin Air Filters (CP Series)</a></li>
-          <li><a href="/#categories">Engine Air Filters (GP Series)</a></li>
-          <li><a href="/#categories">12V Portable Air Compressors</a></li>
-          <li><a href="/#categories">Torque Wrenches & Sockets</a></li>
           <li><a href="/#vehicles">Vehicle Fitment Directory</a></li>
+          <li><a href="/how-to-tell-when-to-replace-cabin-air-filter/">7 Signs to Replace Cabin Filter</a></li>
+          <li><a href="/fram-vs-bosch-vs-mann-cabin-air-filter/">Fram vs. Bosch vs. Mann</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company & Trust</h4>
+        <h4>Editorial &amp; Trust</h4>
         <ul>
-          <li><a href="/about-us/">About EPAuto</a></li>
-          <li><a href="/contact-us/">Contact & Support</a></li>
-          <li><a href="/reviews/">Customer Reviews (★4.8)</a></li>
-          <li><a href="/faq/">Fitment & DIY FAQ</a></li>
+          <li><a href="/about-us/">About &amp; Methodology</a></li>
+          <li><a href="/reviews/">Filter Evaluation Criteria</a></li>
+          <li><a href="/faq/">Fitment &amp; DIY FAQ</a></li>
           <li><a href="/disclosure/">Affiliate Disclosure</a></li>
+          <li><a href="/contact-us/">Report Fitment Update</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Customer Care</h4>
-        <p><strong>EPAuto Headquarters:</strong><br>20687 Amar Rd, Ste 2-832<br>Walnut, CA 91789, USA</p>
-        <p><strong>Phone:</strong> (800) 349-0716<br><strong>Email:</strong> service@epauto.us</p>
+        <h4>Editorial Contact</h4>
+        <p><strong>Email:</strong> <a href="mailto:editorial@autofilterguide.com">editorial@autofilterguide.com</a></p>
+        <p style="font-size:13px; color:var(--muted);">Independent site. Not affiliated with any vehicle manufacturer or filter brand.</p>
       </div>
     </div>
     <div class="footer-bottom-bar">
       <div>
-        <p style="margin:0 0 6px 0; font-size:12.5px; line-height:1.5;"><strong>Amazon Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Prices, stock, and fitment change over time; always confirm your exact vehicle year and trim with the official Amazon Fit Finder tool before purchasing. </p>
-        <p style="margin:0; font-size:12.5px;">© 2026 EPAuto Filter & Parts Finder · Featuring EPAuto Replacement Automotive Parts. All rights reserved.</p>
+        <p style="margin:0 0 6px 0; font-size:12.5px; line-height:1.5;"><strong>Amazon Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Prices, stock, and fitment change over time; always confirm your exact vehicle year and trim with the official Amazon Automotive Parts Fit Finder tool before purchasing.</p>
+        <p style="margin:0; font-size:12.5px;">© 2026 AutoFilterGuide. All rights reserved.</p>
       </div>
     </div>
   </div>
 </footer>
-
 </body>
 </html>
